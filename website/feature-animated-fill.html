@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Auto-Fill — Applysync Features</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .feature-hero { padding: 120px 20px 60px; }
+        .feature-flex { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
+        .feature-text h1 { font-size: 3rem; font-weight: 700; margin-bottom: 20px; letter-spacing: -0.04em; }
+        .feature-text p { font-size: 1.1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+        .feature-detail { padding: 80px 20px; }
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; max-width: 1000px; margin: 0 auto; }
+        .detail-block h2 { color: var(--text-main); font-size: 1.6rem; margin-bottom: 16px; letter-spacing: -0.02em; }
+        .detail-block p { color: var(--text-muted); font-size: 1rem; line-height: 1.7; }
+        @keyframes typingCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        @media (max-width: 768px) { .feature-flex, .detail-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand" style="font-size: 1.4rem; font-weight: 700;">Applysync<span style="color: var(--brand-main); font-size: 1.8rem; line-height: 0;">.</span></a>
+            <div class="nav-links">
+                <a href="index.html#how-it-works">How It Works</a>
+                <div class="nav-dropdown">
+                    <a class="dropdown-trigger" style="color: white;">Features <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+                    <div class="dropdown-menu">
+                        <a href="feature-orchestrator.html">The Orchestrator</a>
+                        <a href="feature-multi-page.html">Multi-Page Auto-Next</a>
+                        <a href="feature-skills-drawer.html">Skills Drawer</a>
+                        <a href="feature-job-preferences.html">Advanced Preferences</a>
+                        <a href="feature-animated-fill.html" style="color: var(--brand-light);">Animated Auto-Fill</a>
+                    </div>
+                </div>
+                <a href="index.html#pricing">Pricing</a>
+            </div>
+            <div class="nav-auth">
+                <a href="index.html" class="btn btn-outline btn-sm">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="feature-hero">
+            <div class="feature-flex">
+                <div class="feature-text">
+                    <span class="teaser-label">✦ Feature Spotlight</span>
+                    <h1>Animated Human-Like Fill</h1>
+                    <p>Bots drop data all at once. Applysync fills your data sequentially, scrolling the page naturally and highlighting each field with a soft glow as it types.</p>
+                    <a href="index.html" class="btn btn-primary" style="margin-top: 12px;">Add to Chrome — Free</a>
+                </div>
+                <div class="mock-window">
+                    <div class="mock-titlebar">
+                        <div class="mock-dots"><span></span><span></span><span></span></div>
+                        <span class="mock-title">Lever Job Application</span>
+                    </div>
+                    <div class="mock-body" style="display: flex; flex-direction: column; gap: 16px;">
+                        <!-- Filled field -->
+                        <div>
+                            <div style="font-size: 0.65rem; color: var(--text-muted); margin-bottom: 4px;">FIRST NAME</div>
+                            <div style="padding: 10px 12px; background: rgba(52,211,153,0.04); border: 1px solid rgba(52,211,153,0.2); border-radius: 6px; color: white; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center;">
+                                Penelope
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#34d399" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                            </div>
+                        </div>
+                        <!-- Currently filling field -->
+                        <div>
+                            <div style="font-size: 0.65rem; color: var(--text-muted); margin-bottom: 4px;">EMAIL ADDRESS</div>
+                            <div style="padding: 10px 12px; background: rgba(239,68,68,0.05); border: 2px solid rgba(239,68,68,0.5); border-radius: 6px; color: white; font-size: 0.85rem; box-shadow: 0 0 12px rgba(239,68,68,0.15);">
+                                penelope@email.com<span style="animation: typingCursor 1s infinite; color: var(--brand-light);">|</span>
+                            </div>
+                        </div>
+                        <!-- Waiting field -->
+                        <div>
+                            <div style="font-size: 0.65rem; color: var(--text-muted); margin-bottom: 4px;">PHONE NUMBER</div>
+                            <div style="padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; color: var(--text-muted); font-size: 0.85rem;">
+                                Waiting...
+                            </div>
+                        </div>
+                        <!-- Status -->
+                        <div style="font-size: 0.75rem; color: var(--brand-light); display: flex; align-items: center; gap: 8px; padding-top: 4px;">
+                            <span class="fill-dot"></span> Filling field 2 of 14...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="feature-detail border-top">
+            <div class="detail-grid">
+                <div class="detail-block">
+                    <h2>The Anti-Bot Defense</h2>
+                    <p>Applicant Tracking Systems are getting smarter. If a script injects 40 variables into an HTML form in 0.01 seconds, it gets flagged as bot activity. Companies filter those applications out.</p>
+                    <p><strong style="color: var(--text-main);">Animated Auto-Fill</strong> guarantees you look human. Fields are filled sequentially with configurable delays, the browser scrolls to each element, focuses it, and triggers a visual highlight glow.</p>
+                </div>
+                <div class="detail-block">
+                    <h2>Visually Engaging</h2>
+                    <p>Beyond being ban-proof, it's incredibly satisfying to watch. Your massive, complex Workday profile meticulously fills itself out field by field, proving that the AI is working accurately.</p>
+                    <p>Each field glows with a subtle red pulse when being filled, then transitions to a green checkmark confirming it went through successfully.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

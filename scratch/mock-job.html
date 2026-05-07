@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Workday Mock</title>
+</head>
+<body>
+  <div id="app">
+    <h1>Apply to ACME Corp</h1>
+    <div class="form">
+      <input type="text" placeholder="First Name" />
+      <button id="nextBtn">Save and Continue</button>
+      <button id="submitBtn">Submit Application</button>
+    </div>
+  </div>
+  <script>
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      console.log("Clicked next");
+    });
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      document.getElementById('app').innerHTML = `
+        <h2>Application Submitted!</h2>
+        <p>Thank you for submitting your application.</p>
+      `;
+    });
+  </script>
+</body>
+</html>

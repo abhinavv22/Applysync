@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Applysync</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .legal-container { max-width: 800px; margin: 120px auto 100px; padding: 0 20px; }
+        .legal-header { margin-bottom: 40px; }
+        .legal-header h1 { font-size: 2.5rem; margin-bottom: 12px; }
+        .legal-date { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 30px; }
+        
+        .tl-dr-box {
+            background: rgba(52, 211, 153, 0.05);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 40px;
+        }
+        .tl-dr-box h3 { color: #34d399; font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .tl-dr-list { list-style: none; padding: 0; margin: 0; }
+        .tl-dr-list li { position: relative; padding-left: 24px; margin-bottom: 12px; color: var(--text-main); font-size: 0.95rem; line-height: 1.5; }
+        .tl-dr-list li::before { content: "✓"; position: absolute; left: 0; color: #34d399; font-weight: bold; }
+
+        .legal-section { margin-bottom: 40px; }
+        .legal-section h2 { font-size: 1.5rem; color: var(--brand-light); margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; }
+        .legal-section h3 { font-size: 1.1rem; margin: 20px 0 8px; color: var(--text-main); }
+        .legal-section p, .legal-section li { color: var(--text-muted); line-height: 1.6; font-size: 1rem; margin-bottom: 12px; }
+        .legal-section ul { padding-left: 20px; margin-bottom: 16px; font-size: 1rem; color: var(--text-muted); }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        .btn-danger:hover { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #f87171; }
+
+        /* Cookie Banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #18181b; /* Zinc-900 */
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            z-index: 9999;
+            transform: translateY(150%);
+            animation: slideUpCookie 0.5s 1s ease-out forwards;
+        }
+        .cookie-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+        .cookie-text strong { color: white; }
+        @keyframes slideUpCookie { to { transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand" style="font-size: 1.4rem; letter-spacing: -0.02em; font-weight: 700;">Applysync<span style="color: var(--brand-main); font-size: 1.8rem; line-height: 0;">.</span></a>
+            <div class="nav-links">
+                <a href="index.html#how-it-works">How It Works</a>
+                <a href="index.html#pricing">Pricing</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="nav-auth">
+                <a href="index.html" class="btn btn-primary btn-sm">Add to Chrome</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="legal-container">
+        <div class="legal-header">
+            <h1>Privacy Policy</h1>
+            <div class="legal-date">Last Updated: <span id="current-date">April 7, 2026</span></div>
+            
+            <div class="tl-dr-box">
+                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> The Plain English Summary</h3>
+                <ul class="tl-dr-list">
+                    <li><strong>We don't sell your data.</strong> We have zero tracking pixels, no ad networks, and no data brokers.</li>
+                    <li><strong>No AI Training.</strong> Your resume is sent to OpenAI strictly for real-time autofill mapping. It is <strong>never</strong> used to train their models.</li>
+                    <li><strong>It's local-first.</strong> We only read data from the active job board tab when you click "Apply". We do not monitor your general web browsing.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="legal-section">
+            <h2>1. Data Collection & Purpose (The "What & Why")</h2>
+            <p>At ApplySync, transparency is our core principle. We only collect the data necessary to provide our core service—automating your job applications.</p>
+            
+            <h3>User-Provided Data</h3>
+            <p>During setup, we collect your Full Name, Email, LinkedIn URL, and your Resume/CV content. This forms your "Master Profile."</p>
+
+            <h3>The Purpose</h3>
+            <p>We use this data <strong>exclusively</strong> for our "Smart Fill" automation and our "Missing Skill" AI analysis. Your profile is strictly used to match and fill out third-party job forms on your behalf.</p>
+
+            <h3>Extension Permissions Explained</h3>
+            <p>The ApplySync browser extension requests permissions to read the active tab. <strong>We ONLY activate and read data on supported job boards</strong> (e.g., Workday, Greenhouse, Lever, LinkedIn). We completely ignore all other websites and do not monitor or track your general internet browsing history.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>2. AI & Data Privacy</h2>
+            <p>Using AI efficiently means preserving strict boundaries regarding your personal intelligence and data.</p>
+            
+            <h3>No Training Clause</h3>
+            <p><strong>ApplySync does NOT use your personal resume data to train public or foundational AI models.</strong> Your job history is entirely yours.</p>
+
+            <h3>Transient Processing</h3>
+            <p>When applying to a job, your data is sent to our LLM providers (such as OpenAI via our secure backend proxy) purely for real-time form mapping. This transmission is subject to strict "Zero Data Retention" enterprise agreements. Our AI providers process the request in memory, return the mapped fields, and immediately discard the payload.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>3. The Indian "DPDP Act" Compliance</h2>
+            <p>As a company founded and operating with global standards, including the Digital Personal Data Protection (DPDP) Act of India, we guarantee stringent data rights.</p>
+            
+            <h3>Affirmative Consent</h3>
+            <p>By clicking "Sign Up" or "Add to Chrome," you are providing free, specific, informed, and unambiguous consent to the processing of your data as outlined in this policy.</p>
+
+            <h3>The Right to Erasure</h3>
+            <p>You own your data completely. Users have the absolute right to withdraw consent and request the immediate deletion of their professional profile and resume data from ApplySync servers. To invoke this right, you can wipe your data completely from the Account Settings dashboard.</p>
+            <a href="account.html#danger-zone" class="btn-danger">Delete My Data</a>
+
+            <h3>Grievance Officer</h3>
+            <p>For any data disputes, data portability requests, or withdrawal of consent, you may contact our Grievance Officer at <strong>legal@applysync.io</strong>.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>4. Refunds & Regional Pricing</h2>
+            
+            <h3>The 7-Day Window</h3>
+            <p>For users on our premium paid tiers (such as the Pro plan at ₹999/mo or equivalent), we offer a strictly enforced <strong>7-day no-questions-asked refund policy</strong>. If the product does not meet your expectations, contact billing within 7 days of your charge to receive a full refund.</p>
+
+            <h3>Regional Pricing Logic</h3>
+            <p>In the interest of global fairness, ApplySync utilizes Purchasing Power Parity (PPP). Our pricing is automatically localized based on your billing region to ensure the tool is affordable worldwide.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>5. Technical Safeguards</h2>
+            
+            <h3>Bank-Grade Encryption</h3>
+            <p>We utilize the military-grade <strong>AES-256-GCM encryption</strong> standard for data at rest (your stored resume and Master Profile). All data transferred between your browser, our servers, and third-party integrations uses strict TLS/SSL encryption.</p>
+
+            <h3>Third-Party Disclosure guarantee</h3>
+            <p>We absolutely <strong>do not sell user data to recruiters, headhunters, marketing agencies, or third-party advertisers</strong>. The only third-parties who receive access to your data are the companies you manually choose to hit "Submit" and apply to.</p>
+        </div>
+    </div>
+
+    <!-- Compliant Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-text">
+            <strong>We use essential cookies.</strong><br>
+            We use minimal cookies necessary for the ROI Dashboard and user authentication. We do not use third-party marketing or tracking cookies. By continuing to use Applysync, you consent to our use of essential cookies.
+        </div>
+        <div style="display: flex; gap: 10px; flex-shrink: 0;">
+            <button class="btn btn-primary btn-sm" onclick="acceptCookies()">Got it</button>
+        </div>
+    </div>
+
+    <footer class="footer border-top">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand" style="font-size: 1.4rem; letter-spacing: -0.02em; font-weight: 700;">Applysync<span style="color: var(--brand-main); font-size: 1.8rem; line-height: 0;">.</span></a>
+                    <p class="text-muted mt-2">The ultimate AI extension for job seekers.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="about.html">About Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set dynamic date
+        const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', dateOptions);
+
+        // Cookie banner logic
+        if(localStorage.getItem('applysync_cookies_accepted')) {
+            document.getElementById('cookieBanner').style.display = 'none';
+        }
+        function acceptCookies() {
+            localStorage.setItem('applysync_cookies_accepted', 'true');
+            document.getElementById('cookieBanner').style.animation = 'none';
+            document.getElementById('cookieBanner').style.transform = 'translateY(150%)';
+            document.getElementById('cookieBanner').style.transition = 'transform 0.3s ease-in';
+        }
+    </script>
+</body>
+</html>

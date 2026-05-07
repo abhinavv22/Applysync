@@ -1,0 +1,107 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @apply bg-surface-950 text-white/90;
+  }
+}
+
+@layer components {
+  /* Replaced glassmorphism with sleek solid components */
+  .section-card {
+    @apply p-6 bg-surface-900 border border-white/10 rounded-xl transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply px-5 py-2.5 bg-brand-600 text-white font-medium rounded-lg text-sm
+           hover:bg-brand-500 transition-colors duration-200 active:scale-[0.98] 
+           disabled:opacity-50 disabled:cursor-not-allowed shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-surface-800 text-white/90 font-medium rounded-lg text-sm border border-white/10
+           hover:bg-surface-700 hover:text-white transition-colors duration-200 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 text-white/60 font-medium rounded-lg text-sm hover:bg-surface-800 hover:text-white
+           transition-colors duration-200 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-surface-950 border border-white/10 rounded-lg text-white text-sm
+           placeholder:text-white/30 focus:outline-none focus:border-brand-500/50 focus:ring-1
+           focus:ring-brand-500/50 transition-colors duration-200;
+  }
+
+  .label-text {
+    @apply block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-medium border uppercase tracking-wider;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-500/10 text-emerald-400 border-emerald-500/20;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-500/10 text-amber-400 border-amber-500/20;
+  }
+
+  .badge-error {
+    @apply badge bg-red-500/10 text-red-400 border-red-500/20;
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-dot-success {
+    @apply status-dot bg-emerald-500;
+  }
+
+  .status-dot-warning {
+    @apply status-dot bg-amber-500;
+  }
+
+  .status-dot-error {
+    @apply status-dot bg-red-500;
+  }
+
+  .tab-button {
+    @apply px-4 py-2.5 text-sm font-medium text-white/50 transition-colors duration-200
+           hover:text-white/90 border-b-2 border-transparent;
+  }
+
+  .tab-button-active {
+    @apply text-white/90 border-brand-500;
+  }
+}
+
+@layer utilities {
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}

@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applysync — Apply to Jobs 10x Faster</title>
+    <meta name="description" content="Applysync is your AI-powered job application copilot. Upload your resume once — we auto-fill forms, batch-apply across 10 tabs, generate cover letters, and score your match. 100% ban-proof. Start free.">
+    <meta name="keywords" content="job autofill, AI job application, auto apply jobs, LinkedIn autofill, resume autofill extension, job application copilot, batch apply jobs">
+    <meta name="author" content="Applysync">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://applysync.io/">
+    <meta property="og:title" content="Applysync — Apply to Jobs 10x Faster">
+    <meta property="og:description" content="AI-powered job application copilot. Auto-fill forms, batch-apply across tabs, generate cover letters, and score your match. 100% ban-proof.">
+    <meta property="og:image" content="https://applysync.io/og-image.png">
+    <meta property="og:site_name" content="Applysync">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Applysync — Apply to Jobs 10x Faster">
+    <meta name="twitter:description" content="AI-powered job application copilot. Auto-fill forms, batch-apply across tabs, generate cover letters, and score your match.">
+    <meta name="twitter:image" content="https://applysync.io/og-image.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://applysync.io/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Applysync",
+        "url": "https://applysync.io",
+        "description": "AI-powered job application copilot. Upload your resume once — auto-fill forms, batch-apply across tabs, generate cover letters, and score your match.",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "offers": [
+            {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "name": "Starter (Free)",
+                "description": "10 free autofill credits"
+            },
+            {
+                "@type": "Offer",
+                "price": "9",
+                "priceCurrency": "USD",
+                "name": "Pro",
+                "description": "Unlimited auto-fills, The Orchestrator, AI cover letters, Match Score insights"
+            }
+        ],
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "ratingCount": "2400",
+            "bestRating": "5"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Applysync",
+            "url": "https://applysync.io"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand" style="font-size: 1.4rem; letter-spacing: -0.02em; font-weight: 700;">Applysync<span style="color: var(--brand-main); font-size: 1.8rem; line-height: 0;">.</span></a>
+            
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            
+            <div class="nav-links">
+                <a href="#how-it-works">How It Works</a>
+                <div class="nav-dropdown">
+                    <a class="dropdown-trigger">Features <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+                    <div class="dropdown-menu">
+                        <a href="feature-orchestrator.html">The Orchestrator</a>
+                        <a href="feature-multi-page.html">Multi-Page Auto-Next</a>
+                        <a href="feature-skills-drawer.html">Skills Drawer</a>
+                        <a href="feature-job-preferences.html">Advanced Preferences</a>
+                        <a href="feature-animated-fill.html">Animated Auto-Fill</a>
+                    </div>
+                </div>
+                <a href="#pricing">Pricing</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#faq">FAQ</a>
+                <a href="about.html">About</a>
+            </div>
+
+            <div class="nav-auth">
+                <a href="#" class="login-link">Log In</a>
+                <a href="#" class="btn btn-primary btn-sm">Try for free</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="hero container">
+        <div class="hero-layout">
+            <div class="hero-content">
+                <div class="trust-badge">
+                    <span>Built for job seekers tired of Workday</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Apply to jobs 10x faster.
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Applysync is your <strong>AI-powered job application copilot</strong>. Upload your resume once — we <strong>auto-fill</strong> forms, <strong>batch-apply</strong> across tabs, generate cover letters, and score your match. No terminal. No VPS. No setup. Just install and go.
+                </p>
+
+                <div class="waitlist-form" style="margin-top: 24px; margin-bottom: 24px;">
+                    <form id="waitlist-form-el" class="waitlist-form-el hero-form" style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start; width: 100%; max-width: 450px;">
+                        <div class="waitlist-inputs-wrapper">
+                            <input type="email" id="waitlist-email" class="waitlist-email" placeholder="Enter your email to join the waitlist" required autocomplete="email" style="flex: 1; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--surface-border); background: var(--surface); color: white;" />
+                            <button type="submit" id="waitlist-submit" class="waitlist-submit btn btn-primary" style="background-color: var(--brand-main); border-color: var(--brand-main); white-space: nowrap; flex-shrink: 0;">Get early access + lifetime 50% off</button>
+                        </div>
+                        
+                        <div class="waitlist-legal" style="font-size: 0.75rem; color: rgba(255,255,255,0.6); display: flex; text-align: left; align-items: flex-start; gap: 8px; width: 100%;">
+                            <input type="checkbox" id="waitlist-consent" class="waitlist-consent" required style="margin-top: 3px; flex-shrink: 0; cursor: pointer;" />
+                            <label for="waitlist-consent" style="cursor: pointer; line-height: 1.4;">
+                                I agree to the <a href="privacy.html" style="color: var(--brand-400); text-decoration: underline;">Privacy Policy</a> and <a href="terms.html" style="color: var(--brand-400); text-decoration: underline;">Terms of Service</a>.
+                            </label>
+                        </div>
+                    </form>
+                    <p id="waitlist-success" class="waitlist-success" style="display: none; padding: 16px; background: rgba(35, 166, 92, 0.1); border: 1px solid rgba(35, 166, 92, 0.3); border-radius: 8px; color: #23A65C; font-weight: 500; margin-top: 10px;">
+                        🎉 You're on the list! We'll notify you the moment we launch.
+                    </p>
+                    <p id="waitlist-error" class="waitlist-error" style="display: none; color: #FF4D4D; font-size: 0.8rem; margin-top: 8px;"></p>
+                </div>
+
+                <div class="hero-ctas">
+                    <a href="#" id="cta-chrome" class="btn btn-outline" style="border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.6);">Add to Chrome — Coming Soon</a>
+                </div>
+            </div>
+
+            <div class="hero-visual-side">
+                <div class="visual-container">
+                    <div class="glow-orb"></div>
+                    <div class="document-wrapper">
+                        <div class="document-3d">
+                            <div class="doc-header">
+                                <div class="doc-title" style="width: 50%;">Penelope Doe</div>
+                                <div class="doc-subtitle" style="width: 30%;">Senior Engineer</div>
+                            </div>
+                            <div class="doc-body">
+                                <div class="doc-line"></div>
+                                <div class="doc-line short"></div>
+                                <div class="doc-section">Experience</div>
+                                <div class="doc-line"></div>
+                                <div class="doc-line"></div>
+                                <div class="doc-line medium"></div>
+                            </div>
+                            <div class="scanner-line"></div>
+                        </div>
+                    </div>
+                    <div class="tooltip tooltip-1" data-speed="2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        Parsed: "Senior React Developer"
+                    </div>
+                    <div class="tooltip tooltip-2" data-speed="-1.5">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                        Tone tailored to company
+                    </div>
+                    <div class="tooltip tooltip-3" data-speed="1">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        Added Skill: "GraphQL"
+                    </div>
+                    <!-- Floating Platform Icons -->
+                    <div style="position: absolute; top: 5%; right: 2%; width: 44px; height: 44px; background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.3); border-radius: 12px; display: flex; align-items: center; justify-content: center; z-index: 20; animation: floatIcon1 5s ease-in-out infinite; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </div>
+                    <div style="position: absolute; bottom: 20%; left: -4%; width: 44px; height: 44px; background: rgba(234,89,12,0.12); border: 1px solid rgba(234,89,12,0.3); border-radius: 12px; display: flex; align-items: center; justify-content: center; z-index: 20; animation: floatIcon2 6s ease-in-out infinite; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#EA590C" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm-1-7.5c-.69 0-1.25-.56-1.25-1.25S9.31 7 10 7s1.25.56 1.25 1.25S10.69 9.5 10 9.5zm5 7.5h-2v-3.5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5V17h-2v-6h2v.9c.42-.69 1.19-1.15 2.07-1.15 1.58 0 2.93 1.28 2.93 2.85V17z"/></svg>
+                    </div>
+                    <div style="position: absolute; top: 30%; left: -8%; width: 40px; height: 40px; background: rgba(35,166,92,0.12); border: 1px solid rgba(35,166,92,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; z-index: 20; animation: floatIcon3 7s ease-in-out infinite; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                        <span style="font-size: 0.7rem; font-weight: 700; color: #23A65C;">GH</span>
+                    </div>
+                    <div style="position: absolute; bottom: 5%; right: 8%; width: 40px; height: 40px; background: rgba(0,92,185,0.12); border: 1px solid rgba(0,92,185,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; z-index: 20; animation: floatIcon4 5.5s ease-in-out infinite; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                        <span style="font-size: 0.65rem; font-weight: 700; color: #005CB9;">WD</span>
+                    </div>
+                    <div style="position: absolute; top: 8%; left: 15%; width: 38px; height: 38px; background: rgba(77,168,121,0.12); border: 1px solid rgba(77,168,121,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; z-index: 20; animation: floatIcon5 6.5s ease-in-out infinite; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                        <span style="font-size: 0.65rem; font-weight: 700; color: #4DA879;">LV</span>
+                    </div>
+                </div>
+                <div class="match-score">
+                    <span class="score-text">85% match generated</span>
+                    <div class="match-bar"><div class="match-fill"></div></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Company Logos Ticker -->
+    <section class="section-compact border-top">
+        <div class="container">
+            <p class="logos-label">Our users now work at</p>
+            <div class="logo-ticker-wrapper">
+                <div class="logo-ticker">
+                    <!-- Google -->
+                    <span class="company-logo"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google</span>
+                    <!-- Meta -->
+                    <span class="company-logo"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#0081FB" d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"/></svg>Meta</span>
+                    <!-- Amazon -->
+                    <span class="company-logo"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#FF9900" d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595.39-.156.713-.076.969.238.238.3.15.605-.27.916a16.94 16.94 0 0 1-9.14 2.665C8.042 23.388 3.906 21.645.045 18.02z"/><path fill="#FF9900" d="M20.54 17.112c-.467-.6-3.08-.285-4.258-.144-.356.044-.41-.27-.09-.494 2.088-1.467 5.514-.926 5.91-.527.398.406-.104 3.2-2.064 4.538-.3.205-.587.096-.453-.176.44-1.096 1.423-3.598.955-4.197z"/><path fill="#232F3E" d="M14.74 7.564c0 1.139.03 2.088-.548 3.1-.468.822-1.21 1.328-2.034 1.328-1.13 0-1.79-.86-1.79-2.13 0-2.508 2.248-2.963 4.372-2.963v.665zm2.966-.47c0-.628-.016-1.15.32-1.564.294-.362.762-.57 1.14-.57.594 0 1.59.39 1.59 1.902v.84c0 .56.29.9.77.9.55 0 .78-.442.78-.9v-1.17C22.306 4.12 20.792 3 19.086 3c-1.906 0-3.076 1.4-3.076 3.602v.76h-2.046v1.908h2.046v5.676c0 .22.186.4.408.4h1.684c.222 0 .404-.18.404-.4V9.27h2.366l.28-1.908H18.51V7.09l-.002.005z"/></svg>Amazon</span>
+                    <!-- Microsoft -->
+                    <span class="company-logo"><svg width="18" height="18" viewBox="0 0 21 21"><rect fill="#F25022" x="1" y="1" width="9" height="9"/><rect fill="#7FBA00" x="11" y="1" width="9" height="9"/><rect fill="#00A4EF" x="1" y="11" width="9" height="9"/><rect fill="#FFB900" x="11" y="11" width="9" height="9"/></svg>Microsoft</span>
+                    <!-- Apple -->
+                    <span class="company-logo"><svg width="18" height="20" viewBox="0 0 17 20" fill="#A2AAAD"><path d="M13.85 10.37c-.02-2.15 1.76-3.18 1.84-3.23-1-1.46-2.56-1.66-3.12-1.69-1.32-.14-2.59.78-3.27.78-.67 0-1.72-.77-2.83-.75-1.45.02-2.8.85-3.55 2.15-1.52 2.63-.39 6.52 1.09 8.66.72 1.05 1.59 2.22 2.72 2.18 1.09-.04 1.5-.71 2.82-.71 1.32 0 1.69.71 2.84.69 1.18-.02 1.93-1.06 2.64-2.11.83-1.21 1.17-2.39 1.19-2.45-.03-.01-2.29-.88-2.31-3.48l-.06-.04zM11.65 3.54c.6-.73 1.01-1.73.9-2.74-.87.04-1.92.58-2.54 1.3-.56.64-1.05 1.67-.92 2.66.97.07 1.96-.49 2.56-1.22z"/></svg>Apple</span>
+                    <!-- Netflix -->
+                    <span class="company-logo"><svg width="18" height="20" viewBox="0 0 24 24"><path fill="#E50914" d="M5.398 0v.006c3.028 8.556 5.37 15.175 8.348 23.596 2.344.058 4.85.398 4.854.398-2.8-7.924-5.923-16.747-8.487-24h-4.715zm8.489 0v9.63L18.6 22.951c.043.007.162.016.322.026V0h-5.035zm-8.487 0v24c1.676-.045 3.57-.204 4.851-.398v-9.63L5.4 0z"/></svg>Netflix</span>
+                    <!-- Stripe -->
+                    <span class="company-logo"><svg width="18" height="20" viewBox="0 0 24 24"><path fill="#635BFF" d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-7.076-2.144l-.892 5.57C4.879 22.928 7.937 24 11.46 24c2.6 0 4.719-.604 6.236-1.831 1.636-1.333 2.452-3.25 2.452-5.694 0-4.146-2.607-5.886-6.172-7.325z"/></svg>Stripe</span>
+                    <!-- Shopify -->
+                    <span class="company-logo"><svg width="18" height="20" viewBox="0 0 24 24"><path fill="#95BF47" d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.737a.344.344 0 0 0-.318-.286c-.132-.01-2.707-.246-2.707-.246s-1.794-1.794-1.99-1.99a.59.59 0 0 0-.335-.152l-.836 19.972zM12.17 7.313c-.239 0-.477.009-.717.027a6.964 6.964 0 0 0-2.476-4.29c-1.594-1.24-3.513-1.42-4.376-.98-.963.494-1.558 1.84-1.412 3.783.108 1.435.604 3.1 1.404 4.685C3.11 10.846 2.23 11.578 2.23 13.44c0 2.506 2.478 3.316 4.5 3.402l.687 2.13a.31.31 0 0 0 .198.198c.21.07.444-.045.61-.285.235-.339.7-1.088.964-1.508 1.2.045 2.41-.16 3.37-.6.958-.438 1.694-1.09 2.134-1.89.464-.844.56-1.81.27-2.787-.41-1.387-1.6-2.29-2.793-2.787z"/></svg>Shopify</span>
+                    <!-- Salesforce -->
+                    <span class="company-logo"><svg width="22" height="16" viewBox="0 0 24 16"><path fill="#00A1E0" d="M10 1.2A4.5 4.5 0 0 1 13.66 0c1.71 0 3.22.93 4.02 2.32A5.24 5.24 0 0 1 20 1.5C22.21 1.5 24 3.36 24 5.66c0 2.28-1.79 4.14-4 4.14-.24 0-.48-.02-.71-.07A4.01 4.01 0 0 1 15.7 13a3.95 3.95 0 0 1-3.42-1.96A4.46 4.46 0 0 1 10 12c-1.3 0-2.47-.56-3.28-1.45A3.99 3.99 0 0 1 3.5 12 4 4 0 0 1 0 7.86a4 4 0 0 1 2.93-3.82A4.5 4.5 0 0 1 7.1 1.1 4.89 4.89 0 0 1 10 1.2z"/></svg>Salesforce</span>
+                    <!-- Adobe -->
+                    <span class="company-logo"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#FF0000" d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425H13.966zm-8.35 0H1.244L8.97 2.376H1.244V.624h7.726v1.752L1.244 22.624zm12.44-22H22.8v22H18.056V.624z"/></svg>Adobe</span>
+
+                    <!-- Duplicated for seamless loop -->
+                    <span class="company-logo"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google</span>
+                    <span class="company-logo"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#0081FB" d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"/></svg>Meta</span>
+                    <span class="company-logo"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#FF9900" d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595.39-.156.713-.076.969.238.238.3.15.605-.27.916a16.94 16.94 0 0 1-9.14 2.665C8.042 23.388 3.906 21.645.045 18.02z"/><path fill="#FF9900" d="M20.54 17.112c-.467-.6-3.08-.285-4.258-.144-.356.044-.41-.27-.09-.494 2.088-1.467 5.514-.926 5.91-.527.398.406-.104 3.2-2.064 4.538-.3.205-.587.096-.453-.176.44-1.096 1.423-3.598.955-4.197z"/><path fill="#232F3E" d="M14.74 7.564c0 1.139.03 2.088-.548 3.1-.468.822-1.21 1.328-2.034 1.328-1.13 0-1.79-.86-1.79-2.13 0-2.508 2.248-2.963 4.372-2.963v.665zm2.966-.47c0-.628-.016-1.15.32-1.564.294-.362.762-.57 1.14-.57.594 0 1.59.39 1.59 1.902v.84c0 .56.29.9.77.9.55 0 .78-.442.78-.9v-1.17C22.306 4.12 20.792 3 19.086 3c-1.906 0-3.076 1.4-3.076 3.602v.76h-2.046v1.908h2.046v5.676c0 .22.186.4.408.4h1.684c.222 0 .404-.18.404-.4V9.27h2.366l.28-1.908H18.51V7.09l-.002.005z"/></svg>Amazon</span>
+                    <span class="company-logo"><svg width="18" height="18" viewBox="0 0 21 21"><rect fill="#F25022" x="1" y="1" width="9" height="9"/><rect fill="#7FBA00" x="11" y="1" width="9" height="9"/><rect fill="#00A4EF" x="1" y="11" width="9" height="9"/><rect fill="#FFB900" x="11" y="11" width="9" height="9"/></svg>Microsoft</span>
+                    <span class="company-logo"><svg width="18" height="20" viewBox="0 0 17 20" fill="#A2AAAD"><path d="M13.85 10.37c-.02-2.15 1.76-3.18 1.84-3.23-1-1.46-2.56-1.66-3.12-1.69-1.32-.14-2.59.78-3.27.78-.67 0-1.72-.77-2.83-.75-1.45.02-2.8.85-3.55 2.15-1.52 2.63-.39 6.52 1.09 8.66.72 1.05 1.59 2.22 2.72 2.18 1.09-.04 1.5-.71 2.82-.71 1.32 0 1.69.71 2.84.69 1.18-.02 1.93-1.06 2.64-2.11.83-1.21 1.17-2.39 1.19-2.45-.03-.01-2.29-.88-2.31-3.48l-.06-.04zM11.65 3.54c.6-.73 1.01-1.73.9-2.74-.87.04-1.92.58-2.54 1.3-.56.64-1.05 1.67-.92 2.66.97.07 1.96-.49 2.56-1.22z"/></svg>Apple</span>
+                    <span class="company-logo"><svg width="18" height="20" viewBox="0 0 24 24"><path fill="#E50914" d="M5.398 0v.006c3.028 8.556 5.37 15.175 8.348 23.596 2.344.058 4.85.398 4.854.398-2.8-7.924-5.923-16.747-8.487-24h-4.715zm8.489 0v9.63L18.6 22.951c.043.007.162.016.322.026V0h-5.035zm-8.487 0v24c1.676-.045 3.57-.204 4.851-.398v-9.63L5.4 0z"/></svg>Netflix</span>
+                    <span class="company-logo"><svg width="18" height="20" viewBox="0 0 24 24"><path fill="#635BFF" d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-7.076-2.144l-.892 5.57C4.879 22.928 7.937 24 11.46 24c2.6 0 4.719-.604 6.236-1.831 1.636-1.333 2.452-3.25 2.452-5.694 0-4.146-2.607-5.886-6.172-7.325z"/></svg>Stripe</span>
+                    <span class="company-logo"><svg width="18" height="20" viewBox="0 0 24 24"><path fill="#95BF47" d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.737a.344.344 0 0 0-.318-.286c-.132-.01-2.707-.246-2.707-.246s-1.794-1.794-1.99-1.99a.59.59 0 0 0-.335-.152l-.836 19.972zM12.17 7.313c-.239 0-.477.009-.717.027a6.964 6.964 0 0 0-2.476-4.29c-1.594-1.24-3.513-1.42-4.376-.98-.963.494-1.558 1.84-1.412 3.783.108 1.435.604 3.1 1.404 4.685C3.11 10.846 2.23 11.578 2.23 13.44c0 2.506 2.478 3.316 4.5 3.402l.687 2.13a.31.31 0 0 0 .198.198c.21.07.444-.045.61-.285.235-.339.7-1.088.964-1.508 1.2.045 2.41-.16 3.37-.6.958-.438 1.694-1.09 2.134-1.89.464-.844.56-1.81.27-2.787-.41-1.387-1.6-2.29-2.793-2.787z"/></svg>Shopify</span>
+                    <span class="company-logo"><svg width="22" height="16" viewBox="0 0 24 16"><path fill="#00A1E0" d="M10 1.2A4.5 4.5 0 0 1 13.66 0c1.71 0 3.22.93 4.02 2.32A5.24 5.24 0 0 1 20 1.5C22.21 1.5 24 3.36 24 5.66c0 2.28-1.79 4.14-4 4.14-.24 0-.48-.02-.71-.07A4.01 4.01 0 0 1 15.7 13a3.95 3.95 0 0 1-3.42-1.96A4.46 4.46 0 0 1 10 12c-1.3 0-2.47-.56-3.28-1.45A3.99 3.99 0 0 1 3.5 12 4 4 0 0 1 0 7.86a4 4 0 0 1 2.93-3.82A4.5 4.5 0 0 1 7.1 1.1 4.89 4.89 0 0 1 10 1.2z"/></svg>Salesforce</span>
+                    <span class="company-logo"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#FF0000" d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425H13.966zm-8.35 0H1.244L8.97 2.376H1.244V.624h7.726v1.752L1.244 22.624zm12.44-22H22.8v22H18.056V.624z"/></svg>Adobe</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works (Interactive Stepper) -->
+    <section id="how-it-works" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="teaser-label">✦ The Full Workflow</span>
+                <h2>More than autofill — it's your copilot.</h2>
+                <p class="section-desc">Upload once. Apply everywhere. Review before you submit.</p>
+            </div>
+            
+            <div class="stepper-layout">
+                <!-- Left: Steps -->
+                <div class="stepper-steps">
+                    <div class="step-item active" data-step="0">
+                        <div class="step-number"><span>01</span></div>
+                        <div class="step-body">
+                            <h3>Upload your master resume</h3>
+                            <p>Drop your PDF once. Our AI parses everything — education, skills, projects, certifications — into your secure encrypted profile.</p>
+                            <div class="step-tag">One-time setup · 10 seconds</div>
+                        </div>
+                        <div class="step-progress"><div class="step-progress-fill"></div></div>
+                    </div>
+                    <div class="step-item" data-step="1">
+                        <div class="step-number"><span>02</span></div>
+                        <div class="step-body">
+                            <h3>Browse jobs with AI Match Scores</h3>
+                            <p>As you browse LinkedIn, Greenhouse, or Workday, Applysync instantly scores each job against your profile — showing match %, missing skills, and keyword gaps.</p>
+                            <div class="step-tag">Real-time AI insights</div>
+                        </div>
+                        <div class="step-progress"><div class="step-progress-fill"></div></div>
+                    </div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-number"><span>03</span></div>
+                        <div class="step-body">
+                            <h3>Launch The Orchestrator & Auto-Next</h3>
+                            <p>Click "Auto-Apply to All" — we instantly open a batch of application tabs, animate filling every form securely, auto-click "Next" on multi-page forms, and pause only at the final Submit. You review, you click.</p>
+                            <div class="step-tag">Multi-Page Support · Batch Apply</div>
+                        </div>
+                        <div class="step-progress"><div class="step-progress-fill"></div></div>
+                    </div>
+                </div>
+
+                <!-- Right: Dynamic Visual -->
+                <div class="stepper-visual">
+                    <!-- Step 0: Upload Resume -->
+                    <div class="step-visual-panel active" data-panel="0">
+                        <div class="mock-window">
+                            <div class="mock-titlebar">
+                                <div class="mock-dots"><span></span><span></span><span></span></div>
+                                <span class="mock-title">Applysync — Upload</span>
+                            </div>
+                            <div class="mock-body">
+                                <div class="mock-dropzone">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    <p>Drop your resume PDF here</p>
+                                    <span>or click to browse</span>
+                                </div>
+                                <div class="mock-parsed">
+                                    <div class="parsed-row"><span class="parsed-label">Name</span><span class="parsed-value">Penelope Doe</span></div>
+                                    <div class="parsed-row"><span class="parsed-label">Skills</span><span class="parsed-value">React, Node.js, TypeScript...</span></div>
+                                    <div class="parsed-row"><span class="parsed-label">Experience</span><span class="parsed-value">5 years · 3 companies</span></div>
+                                    <div class="parsed-check">✓ Resume parsed successfully</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: AI Match Scores -->
+                    <div class="step-visual-panel" data-panel="1">
+                        <div class="mock-window">
+                            <div class="mock-titlebar">
+                                <div class="mock-dots"><span></span><span></span><span></span></div>
+                                <span class="mock-title">linkedin.com/jobs — Applysync overlay</span>
+                            </div>
+                            <div class="mock-body" style="position: relative; overflow: hidden; padding: 0; display: flex; height: 100%;">
+                                <div style="padding: 24px; width: 100%; transition: opacity 0.3s;">
+                                    <div class="mock-job-list">
+                                        <div class="mock-job active-job">
+                                            <div class="mock-job-logo" style="background: #0a66c2;">in</div>
+                                            <div>
+                                                <strong>Senior React Developer</strong>
+                                                <span>Google · Mountain View, CA</span>
+                                            </div>
+                                            <div class="mock-match">🔥 92%</div>
+                                        </div>
+                                        <div class="mock-job">
+                                            <div class="mock-job-logo" style="background: #1DB954;">S</div>
+                                            <div>
+                                                <strong>Full Stack Engineer</strong>
+                                                <span>Spotify · London, UK</span>
+                                            </div>
+                                            <div class="mock-match dim">78%</div>
+                                        </div>
+                                        <div class="mock-job">
+                                            <div class="mock-job-logo" style="background:#FF9900;">a</div>
+                                            <div>
+                                                <strong>Frontend Engineer II</strong>
+                                                <span>Amazon · Seattle, WA</span>
+                                            </div>
+                                            <div class="mock-match dim">85%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- The Drawer Overlay -->
+                                <div class="mock-drawer-overlay"></div>
+                                
+                                <!-- The Drawer Base -->
+                                <div class="mock-drawer">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 12px;">
+                                        <div style="display: flex; align-items: center; gap: 8px;">
+                                            <div style="width: 24px; height: 24px; background: rgba(239,68,68,0.1); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--brand-main);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                                            <strong style="color: var(--text-main); font-size: 0.85rem;">Match Analysis</strong>
+                                        </div>
+                                        <span style="color: var(--text-muted); cursor: pointer;">✕</span>
+                                    </div>
+                                    
+                                    <div style="text-align: center; margin-bottom: 24px;">
+                                        <div style="position: relative; width: 64px; height: 64px; margin: 0 auto; display: flex; justify-content: center; align-items: center; border-radius: 50%; background: conic-gradient(var(--brand-main) 92%, rgba(255,255,255,0.1) 0);">
+                                            <div style="position: absolute; inset: 4px; background: #111113; border-radius: 50%; display: flex; justify-content: center; align-items: center;">
+                                                <div style="font-size: 1.1rem; color: var(--text-main); font-weight: 700;">92%</div>
+                                            </div>
+                                        </div>
+                                        <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 12px; font-weight: 500;">Match Score</div>
+                                    </div>
+                                    
+                                    <div style="flex: 1;">
+                                        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 10px;">
+                                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--brand-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                            <span style="color: var(--text-muted); font-size: 0.75rem; font-weight: 500;">Missing Keywords Found:</span>
+                                        </div>
+                                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                            <span style="padding: 4px 8px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 6px; font-size: 0.7rem; color: var(--brand-light); font-weight: 500;">GraphQL</span>
+                                            <span style="padding: 4px 8px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 6px; font-size: 0.7rem; color: var(--brand-light); font-weight: 500;">Kubernetes</span>
+                                            <span style="padding: 4px 8px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 6px; font-size: 0.7rem; color: var(--brand-light); font-weight: 500;">CI/CD</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: The Orchestrator -->
+                    <div class="step-visual-panel" data-panel="2">
+                        <div class="mock-window">
+                            <div class="mock-titlebar">
+                                <div class="mock-dots"><span></span><span></span><span></span></div>
+                                <span class="mock-title">The Orchestrator — Batch Applying</span>
+                            </div>
+                            <div class="mock-body">
+                                <div style="display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap;">
+                                    <span style="padding: 4px 10px; background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3); border-radius: 6px; font-size: 0.7rem; color: #34d399;">Tab 1 ✓ Filled</span>
+                                    <span style="padding: 4px 10px; background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3); border-radius: 6px; font-size: 0.7rem; color: #34d399;">Tab 2 ✓ Filled</span>
+                                    <span style="padding: 4px 10px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 6px; font-size: 0.7rem; color: var(--brand-light); animation: pulseDot 1.5s infinite;">Tab 3 ⟳ Filling...</span>
+                                    <span style="padding: 4px 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; font-size: 0.7rem; color: var(--text-muted);">Tab 4 — Queued</span>
+                                    <span style="padding: 4px 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; font-size: 0.7rem; color: var(--text-muted);">Tab 5 — Queued</span>
+                                </div>
+                                <div class="mock-form">
+                                    <div class="mock-field filled">
+                                        <label>Tab 3 · Google — Senior React Dev</label>
+                                        <div class="mock-input">Penelope Doe <span class="ai-badge">AI</span></div>
+                                    </div>
+                                    <div class="mock-field filled">
+                                        <label>Why are you a good fit?</label>
+                                        <div class="mock-input tall">With 5 years of React and TypeScript experience building scalable front-end architectures at scale... <span class="ai-badge">AI</span></div>
+                                    </div>
+                                    <div class="mock-fill-status">
+                                        <span class="fill-dot"></span> Applications ready · Awaiting your review
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agentic Upgrades Section (Scroll Slider) -->
+    <section id="agentic-upgrades" class="section bg-darker" style="padding: 0;">
+        <div class="scroll-slider-container">
+            <!-- Left: Sticky Visuals -->
+            <div class="slider-visuals">
+                <!-- Visual 1: Semantic Detection -->
+                <div class="slider-visual active" id="vis-1">
+                    <div style="width: 120px; height: 120px; border-radius: 50%; background: rgba(239,68,68,0.1); border: 2px solid rgba(239,68,68,0.3); display: flex; align-items: center; justify-content: center; color: var(--brand-main); box-shadow: 0 0 40px rgba(239,68,68,0.2);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="60" height="60"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <div style="margin-top: 30px; background: rgba(255,255,255,0.05); padding: 12px 24px; border-radius: 8px; font-family: monospace; color: #34d399; font-size: 1.1rem;">Parsed: semantic_id = 99%</div>
+                </div>
+                
+                <!-- Visual 2: Cross Session Memory -->
+                <div class="slider-visual" id="vis-2">
+                    <div style="width: 120px; height: 120px; border-radius: 30px; background: rgba(52,211,153,0.1); border: 2px solid rgba(52,211,153,0.3); display: flex; align-items: center; justify-content: center; color: #34d399; box-shadow: 0 0 40px rgba(52,211,153,0.2);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="60" height="60"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div style="margin-top: 30px; background: rgba(255,255,255,0.05); padding: 12px 24px; border-radius: 8px; font-family: monospace; color: white; font-size: 1.1rem;">Pref: Sponsorship = FALSE</div>
+                </div>
+
+                <!-- Visual 3: Company Intel -->
+                <div class="slider-visual" id="vis-3">
+                    <div style="display: flex; flex-direction: column; gap: 16px; width: 80%;">
+                        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 20px; border-radius: 16px;">
+                            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Funding</div>
+                            <div style="color: white; font-size: 1.5rem; font-weight: 700;">Series C ($50M)</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 20px; border-radius: 16px;">
+                            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Tech Stack</div>
+                            <div style="color: #34d399; font-size: 1.2rem; font-weight: 600;">React, Node.js, AWS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual 4: Network Effect & Alerts -->
+                <div class="slider-visual" id="vis-4">
+                    <div style="position: relative; width: 200px; height: 200px;">
+                        <svg viewBox="0 0 100 100" width="100%" height="100%">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2" />
+                            <circle cx="50" cy="50" r="25" fill="none" stroke="rgba(239,68,68,0.3)" stroke-width="2" />
+                            <circle cx="50" cy="10" r="5" fill="var(--brand-main)" />
+                            <circle cx="90" cy="50" r="5" fill="var(--brand-main)" />
+                            <circle cx="50" cy="90" r="5" fill="#34d399" />
+                            <circle cx="10" cy="50" r="5" fill="#005CB9" />
+                            <line x1="50" y1="10" x2="50" y2="50" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+                            <line x1="90" y1="50" x2="50" y2="50" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+                        </svg>
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-weight: 800; font-size: 1.5rem;">AI</div>
+                    </div>
+                    <div style="margin-top: 10px; color: var(--text-muted);">Global Mapping Network</div>
+                </div>
+            </div>
+
+            <!-- Right: Scrolling Text Slides -->
+            <div class="slider-content">
+                <div class="text-slide active" data-target="vis-1">
+                    <span class="slide-badge">Phase 1 Upgrade</span>
+                    <h2 class="slide-title">Semantic Form Detection</h2>
+                    <p class="slide-desc">Never breaks on UI updates. Instead of relying on fragile CSS selectors, our AI reads form labels, placeholders, and nearby text to map fields semantically — exactly like a human eye.</p>
+                </div>
+                <div class="text-slide" data-target="vis-2">
+                    <span class="slide-badge">Phase 1 Upgrade</span>
+                    <h2 class="slide-title">Cross-Session Memory</h2>
+                    <p class="slide-desc">Applysync learns your preferences with every application. Answer a bespoke question once, and the AI remembers it permanently.</p>
+                </div>
+                <div class="text-slide" data-target="vis-3">
+                    <span class="slide-badge">Phase 2 Upgrade</span>
+                    <h2 class="slide-title">Company Intel at a Glance</h2>
+                    <p class="slide-desc">Open any job, and our deep research panel instantly pulls the company's funding stage, tech stack, Glassdoor ratings, and recent news. No more frantic Googling.</p>
+                </div>
+                <div class="text-slide" data-target="vis-4">
+                    <span class="slide-badge">Phase 3 Upgrade</span>
+                    <h2 class="slide-title">Network Effect & Alerts</h2>
+                    <p class="slide-desc">Gets smarter with every user. As users map difficult forms on bespoke platforms, Applysync securely saves that mapping globally. Plus, set a watch list to get instant alerts when your dream roles drop.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section bg-darker">
+        <div class="container">
+            <div class="section-header">
+                <span class="teaser-label">✦ Core Platform</span>
+                <h2>Everything you need to land offers faster.</h2>
+                <p class="section-desc">Applysync isn't just an autofiller — it's a complete job application platform.</p>
+            </div>
+            <div class="features-grid">
+                <!-- ROW 1 -->
+                <div class="feature-card wide">
+                    <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 16px;">The Orchestrator</h3>
+                    <p style="font-size: 1.05rem;">Click "Auto-Apply to All" and we dynamically open dozens of application tabs in the background. It step-by-step fills every field like a human, pausing exactly when it's time for you to review and submit.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="16" x2="16" y2="16"/><circle cx="7" cy="16" r="1" fill="currentColor"/></svg></div>
+                    <h3>Multi-Page Auto-Next</h3>
+                    <p>Unlike basic fillers, Applysync handles complex multi-page applications like Workday. It automatically clicks "Next" across pages.</p>
+                </div>
+
+                <!-- ROW 2 -->
+                <div class="feature-card">
+                    <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                    <h3>Zero Ban Architecture</h3>
+                    <p>Everything runs seamlessly in YOUR browser with your real IP. No headless bots. ATS can't detect you.</p>
+                </div>
+                <div class="feature-card wide">
+                    <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 16px;">Built-in Job Feed</h3>
+                    <p style="font-size: 1.05rem;">Discover roles without leaving the extension. Applysync curates and displays fresh job openings directly in your side panel, ready for instant auto-filling across LinkedIn, Lever, and Greenhouse.</p>
+                </div>
+
+                <!-- ROW 3 -->
+                <div class="feature-card">
+                    <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                    <h3>Match Score Insights</h3>
+                    <p>Every job gets an instant AI match score overlay. See exactly which keywords you're missing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                    <h3>Complex Preferences</h3>
+                    <p>Track your exact salary expectations, notice period, and detailed visa sponsorship rules for checkboxes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                    <h3>Animated Field Fill</h3>
+                    <p>Watch the magic happen live. Fields are filled sequentially with a momentary highlight effect, mimicking human entry logic.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inbox & Post-Apply Intelligence Section (Timeline) -->
+    <section id="post-apply" class="section border-top">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; gap: 60px; align-items: flex-start; max-width: 1100px; margin: 0 auto;">
+                
+                <!-- Left Sticky Context -->
+                <div style="flex: 1 1 400px; position: sticky; top: 100px;">
+                    <span style="padding: 6px 14px; background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); border-radius: 100px; font-size: 0.8rem; color: var(--brand-light); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px; display: inline-block;">✦ The Aftermath</span>
+                    <h2 style="font-size: 3.5rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 24px;">What happens <span style="color: var(--brand-main); font-style: italic;">after</span> you submit?</h2>
+                    <p style="color: var(--text-muted); font-size: 1.15rem; line-height: 1.6;">Basic autofillers abandon you the second the application is sent. Applysync detects native submissions and seamlessly transitions into your interview copilot.</p>
+                </div>
+
+                <!-- Right Timeline -->
+                <div style="flex: 1 1 400px; position: relative;">
+                    <!-- Line -->
+                    <div style="position: absolute; left: 23px; top: 20px; bottom: 20px; width: 2px; background: linear-gradient(to bottom, var(--brand-main), rgba(239,68,68,0)); display: block;"></div>
+
+                    <!-- Step 1 -->
+                    <div style="position: relative; padding-left: 70px; margin-bottom: 70px;">
+                        <div style="position: absolute; left: 15px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--brand-main); border: 4px solid var(--bg-main); box-shadow: 0 0 15px rgba(239,68,68,0.6);"></div>
+                        <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 12px; color: var(--text-main);">1. Auto-Parsing Inbox</h3>
+                        <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6;">We securely scan your inbox for recruiter responses. Rejection? Interview invite? We organize it all into a visual Kanban view and push notifications to you instantly.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div style="position: relative; padding-left: 70px; margin-bottom: 70px;">
+                        <div style="position: absolute; left: 15px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface-border); border: 4px solid var(--bg-main);"></div>
+                        <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 12px; color: var(--text-main);">2. Interview Story Bank</h3>
+                        <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6;">No more frantic prep. Our AI maps the job description to your resume to predict exact behavioral questions and drafts STAR-method answers you can read on the call.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div style="position: relative; padding-left: 70px; margin-bottom: 70px;">
+                        <div style="position: absolute; left: 15px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface-border); border: 4px solid var(--bg-main);"></div>
+                        <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 12px; color: var(--text-main);">3. Automated Follow-ups</h3>
+                        <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6;">Generate highly tailored follow-up emails designed to get past the recruiter's inbox, directly referencing why your specific skills target their exact pain points.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div style="position: relative; padding-left: 70px;">
+                        <div style="position: absolute; left: 15px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface-border); border: 4px solid var(--bg-main);"></div>
+                        <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 12px; color: var(--text-main);">4. Salary Playbook</h3>
+                        <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6;">Don't leave money on the table. Generate specific tactical scripts for countering lowball offers or pivoting to equity conversations based on your unique leverage points.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Platforms -->
+    <section id="platforms" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="teaser-label">✦ Works Everywhere</span>
+                <h2>Platforms that Applysync supports</h2>
+                <p class="section-desc">One extension. Every major job board and ATS. Applysync auto-detects the platform and adapts its filling strategy.</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                <!-- LinkedIn -->
+                <div style="padding: 28px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; transition: border-color 0.3s; display: flex; align-items: flex-start; gap: 16px;">
+                    <div style="width: 42px; height: 42px; background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </div>
+                    <div>
+                        <strong style="color: var(--text-main); font-size: 0.95rem; display: block; margin-bottom: 4px;">LinkedIn</strong>
+                        <span style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.4;">Easy Apply & external job links</span>
+                    </div>
+                </div>
+                <!-- Workday -->
+                <div style="padding: 28px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; transition: border-color 0.3s; display: flex; align-items: flex-start; gap: 16px;">
+                    <div style="width: 42px; height: 42px; background: rgba(0,92,185,0.12); border: 1px solid rgba(0,92,185,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#005CB9" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                    </div>
+                    <div>
+                        <strong style="color: var(--text-main); font-size: 0.95rem; display: block; margin-bottom: 4px;">Workday</strong>
+                        <span style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.4;">Multi-page forms, full auto-next</span>
+                    </div>
+                </div>
+                <!-- Lever -->
+                <div style="padding: 28px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; transition: border-color 0.3s; display: flex; align-items: flex-start; gap: 16px;">
+                    <div style="width: 42px; height: 42px; background: rgba(77,168,121,0.12); border: 1px solid rgba(77,168,121,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <span style="font-size: 0.85rem; font-weight: 800; color: #4DA879; letter-spacing: -0.5px;">Le</span>
+                    </div>
+                    <div>
+                        <strong style="color: var(--text-main); font-size: 0.95rem; display: block; margin-bottom: 4px;">Lever</strong>
+                        <span style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.4;">Single-page applications</span>
+                    </div>
+                </div>
+                <!-- Greenhouse -->
+                <div style="padding: 28px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; transition: border-color 0.3s; display: flex; align-items: flex-start; gap: 16px;">
+                    <div style="width: 42px; height: 42px; background: rgba(35,166,92,0.12); border: 1px solid rgba(35,166,92,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#23A65C" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm-2-7v-2h4v2h-4zm-2-4V9h8v2H8z"/></svg>
+                    </div>
+                    <div>
+                        <strong style="color: var(--text-main); font-size: 0.95rem; display: block; margin-bottom: 4px;">Greenhouse</strong>
+                        <span style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.4;">Embedded & hosted boards</span>
+                    </div>
+                </div>
+                <!-- Indeed -->
+                <div style="padding: 28px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; transition: border-color 0.3s; display: flex; align-items: flex-start; gap: 16px;">
+                    <div style="width: 42px; height: 42px; background: rgba(44,53,169,0.12); border: 1px solid rgba(44,53,169,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#2164F3" d="M11.5 1C5.701 1 1 5.701 1 11.5S5.701 22 11.5 22h.5v-8.5h-3v-3h3V8.31c0-2.96 1.82-4.56 4.45-4.56 1.27 0 2.36.09 2.68.14v3.1h-1.84c-1.44 0-1.72.69-1.72 1.69V10.5h3.44l-.45 3H15.57V22h.43c5.799 0 10.5-4.701 10.5-10.5S22.299 1 16.5 1h-5z"/></svg>
+                    </div>
+                    <div>
+                        <strong style="color: var(--text-main); font-size: 0.95rem; display: block; margin-bottom: 4px;">Indeed</strong>
+                        <span style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.4;">Quick apply & resume uploads</span>
+                    </div>
+                </div>
+                <!-- Glassdoor -->
+                <div style="padding: 28px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; transition: border-color 0.3s; display: flex; align-items: flex-start; gap: 16px;">
+                    <div style="width: 42px; height: 42px; background: rgba(12,170,65,0.12); border: 1px solid rgba(12,170,65,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#0CAA41" d="M17.14 2H9.71c-.68 0-1.23.55-1.23 1.23h7.43c1.36 0 2.46 1.1 2.46 2.46v12.31c.68 0 1.23-.55 1.23-1.23V3.23C19.6 2.55 18.5 2 17.14 2zM6.86 5.69c-.68 0-1.23.55-1.23 1.23v13.54c0 .68.55 1.23 1.23 1.23h7.43c.68 0 1.23-.55 1.23-1.23V8.14c0-1.36-1.1-2.46-2.46-2.46H6.86z"/></svg>
+                    </div>
+                    <div>
+                        <strong style="color: var(--text-main); font-size: 0.95rem; display: block; margin-bottom: 4px;">Glassdoor</strong>
+                        <span style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.4;">Job listings & company pages</span>
+                    </div>
+                </div>
+                <!-- Weekday -->
+                <div style="padding: 28px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; transition: border-color 0.3s; display: flex; align-items: flex-start; gap: 16px;">
+                    <div style="width: 42px; height: 42px; background: rgba(99,91,255,0.12); border: 1px solid rgba(99,91,255,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <span style="font-size: 0.85rem; font-weight: 800; color: #635BFF; letter-spacing: -0.5px;">Wd</span>
+                    </div>
+                    <div>
+                        <strong style="color: var(--text-main); font-size: 0.95rem; display: block; margin-bottom: 4px;">Weekday</strong>
+                        <span style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.4;">Multi-tab apply with auto-next</span>
+                    </div>
+                </div>
+                <!-- Any Website -->
+                <div style="padding: 28px; background: var(--surface); border: 1px solid rgba(239,68,68,0.15); border-radius: 14px; transition: border-color 0.3s; display: flex; align-items: flex-start; gap: 16px;">
+                    <div style="width: 42px; height: 42px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--brand-main)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                    </div>
+                    <div>
+                        <strong style="color: var(--brand-light); font-size: 0.95rem; display: block; margin-bottom: 4px;">Any Website</strong>
+                        <span style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.4;">Works on any standard HTML form</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="section bg-darker">
+        <div class="container">
+             <div class="section-header">
+                <span class="teaser-label">✦ The Results</span>
+                <h2>What changes when you use Applysync</h2>
+            </div>
+            <div class="benefits-row">
+                <div class="benefit-item">
+                    <h1>10x Application Speed</h1>
+                    <p>Apply to 10 jobs in the time it used to take you to fill one Workday form. The Orchestrator handles the grunt work.</p>
+                </div>
+                <div class="benefit-item">
+                    <h1>3x Higher Response Rate</h1>
+                    <p>AI-matched keywords, tailored cover letters, and a tone calibrated to each company's culture. No more generic applications.</p>
+                </div>
+                <div class="benefit-item">
+                    <h1>100% Ban-Proof</h1>
+                    <p>You are always the one clicking Submit. No headless bots. No server-side automation. Just your browser, your IP, your decision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security & Privacy Section -->
+    <section id="security" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="teaser-label">✦ Security First</span>
+                <h2>We ensure your data is safe with us.</h2>
+                <p class="section-desc">We process thousands of personal resumes daily. That's why Applysync is built on a Local-First Architecture.</p>
+            </div>
+
+            <div class="stepper-layout" id="security-stepper">
+                <!-- Left: Steps -->
+                <div class="stepper-steps">
+                    <div class="sec-step-item active" data-sec-step="0">
+                        <div class="step-number"><span>01</span></div>
+                        <div class="step-body">
+                            <h3>End-to-End Encrypted AI</h3>
+                            <p>Your data is strictly encrypted before it ever leaves your device. Our AI models process your requests through highly secure, anonymized tunnels.</p>
+                            <div class="step-tag">AES-256-GCM · Zero plain-text</div>
+                        </div>
+                        <div class="step-progress"><div class="step-progress-fill"></div></div>
+                    </div>
+                    <div class="sec-step-item" data-sec-step="1">
+                        <div class="step-number"><span>02</span></div>
+                        <div class="step-body">
+                            <h3>Zero Third-Party Tracking</h3>
+                            <p>Unlike other platforms that monetize your job search data, we built Applysync to be mathematically blind to your information. No tracking pixels, no ad networks.</p>
+                            <div class="step-tag">No cookies · No fingerprinting</div>
+                        </div>
+                        <div class="step-progress"><div class="step-progress-fill"></div></div>
+                    </div>
+                    <div class="sec-step-item" data-sec-step="2">
+                        <div class="step-number"><span>03</span></div>
+                        <div class="step-body">
+                            <h3>Stored Locally in Browser</h3>
+                            <p>Your master resume, job preferences, and history are saved strictly within your browser's local storage. You own the data perfectly, down to the byte.</p>
+                            <div class="step-tag">Chrome Storage API · No cloud sync</div>
+                        </div>
+                        <div class="step-progress"><div class="step-progress-fill"></div></div>
+                    </div>
+                </div>
+
+                <!-- Right: Dynamic Visual -->
+                <div class="stepper-visual">
+                    <!-- Panel 0: Encryption Terminal -->
+                    <div class="sec-visual-panel active" data-sec-panel="0">
+                        <div class="mock-window">
+                            <div class="mock-titlebar">
+                                <div class="mock-dots"><span></span><span></span><span></span></div>
+                                <span class="mock-title">Applysync Security Portal</span>
+                            </div>
+                            <div class="mock-body" style="font-family: monospace; background: #0d1117; color: #c9d1d9; font-size: 0.85rem; padding: 24px;">
+                                <div style="color: #7ee787;">> Initializing Secure Tunnel... [OK]</div>
+                                <div style="margin-top: 10px;">> Gathering structured resume data... [OK]</div>
+                                <div style="margin-top: 10px;">> Applying AES-256-GCM encryption...</div>
+                                <div style="margin-top: 10px; color: #7ee787;">> Payload encrypted successfully.</div>
+                                <div style="margin-top: 24px; display: flex; align-items: center; gap: 10px; padding: 16px; background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3); border-radius: 8px;">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#34d399" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                    <span style="color: #34d399; font-weight: bold; font-family: 'Inter', sans-serif;">Transmission Secure</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 1: Privacy Settings -->
+                    <div class="sec-visual-panel" data-sec-panel="1">
+                        <div class="mock-window">
+                            <div class="mock-titlebar">
+                                <div class="mock-dots"><span></span><span></span><span></span></div>
+                                <span class="mock-title">Privacy Settings</span>
+                            </div>
+                            <div class="mock-body" style="padding: 24px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border-radius: 8px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.05);">
+                                    <div>
+                                        <strong style="color: white; font-size: 1rem; display: block; margin-bottom: 4px;">Telemetry & Analytics</strong>
+                                        <span style="color: var(--text-muted); font-size: 0.8rem;">Share usage data with developers</span>
+                                    </div>
+                                    <div style="width: 44px; height: 24px; background: var(--surface-border); border-radius: 20px; position: relative;"><div style="position: absolute; width: 20px; height: 20px; background: #6b7280; border-radius: 50%; top: 2px; left: 2px;"></div></div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(234,89,12,0.05); border: 1px solid rgba(234,89,12,0.2); border-radius: 8px;">
+                                    <div>
+                                        <strong style="color: #ea590c; font-size: 1rem; display: block; margin-bottom: 4px;">Third-Party Trackers</strong>
+                                        <span style="color: var(--text-muted); font-size: 0.8rem;">Sell data to advertisers</span>
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: #ea590c; font-weight: bold; background: rgba(234,89,12,0.1); padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(234,89,12,0.2);">BLOCKED</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Local Storage Inspector -->
+                    <div class="sec-visual-panel" data-sec-panel="2">
+                        <div class="mock-window">
+                            <div class="mock-titlebar">
+                                <div class="mock-dots"><span></span><span></span><span></span></div>
+                                <span class="mock-title">Application Storage</span>
+                            </div>
+                            <div class="mock-body" style="padding: 0; display: flex; background: #111113; min-height: 200px;">
+                                <div style="width: 140px; border-right: 1px solid rgba(255,255,255,0.05); padding: 16px; font-size: 0.8rem; color: var(--text-muted); background: #0c0c0e;">
+                                    <div style="margin-bottom: 12px; display: flex; align-items: center; gap: 6px;"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg> Storage</div>
+                                    <div style="padding: 6px 10px; background: rgba(255,255,255,0.08); color: white; border-radius: 6px; margin-bottom: 4px;">Local Storage</div>
+                                    <div style="padding: 6px 10px;">Session Storage</div>
+                                </div>
+                                <div style="flex: 1; padding: 20px; font-size: 0.8rem; color: var(--text-main);">
+                                    <div style="display: grid; grid-template-columns: 1.2fr 1fr; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 12px; margin-bottom: 12px; color: var(--text-muted); font-weight: bold;">
+                                        <div>Key</div>
+                                        <div>Value</div>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 1.2fr 1fr; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                        <div style="color: #60a5fa; font-family: monospace;">applysync_profile</div>
+                                        <div style="color: #34d399; font-family: monospace;">{"name": "Penelo...</div>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 1.2fr 1fr;">
+                                        <div style="color: #60a5fa; font-family: monospace;">applysync_preferences</div>
+                                        <div style="color: #34d399; font-family: monospace;">{"salary": 1400...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sliding Testimonials -->
+    <section id="reviews" class="section bg-darker overflow-hidden">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto; text-align: center; padding: 60px 20px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: 24px;">
+                <span class="teaser-label">✦ The Story</span>
+                <p style="font-size: 1.5rem; line-height: 1.6; font-weight: 500; color: var(--text-main); margin-top: 20px;">
+                    "Built by a solo developer who spent 4 hours on a Workday form and snapped."
+                </p>
+                <p style="color: var(--text-muted); margin-top: 20px;">
+                    Now, Applysync automates that nightmare for everyone else.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="teaser-label">✦ Simple Pricing</span>
+                <h2>Invest in your career.</h2>
+                <p class="section-desc">Start for free. Upgrade when you're ready to scale.</p>
+            </div>
+            
+            <div class="pricing-toggle">
+                <span class="toggle-label active" id="label-monthly" onclick="togglePricing()">Monthly</span>
+                <div class="toggle-switch" id="pricing-toggle-btn" onclick="togglePricing()"></div>
+                <span class="toggle-label" id="label-yearly" onclick="togglePricing()">Annually <span class="save-badge">Save 36%</span></span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 800px; margin: 0 auto;">
+                <div style="padding: 40px; background: var(--surface); border: 1px solid var(--surface-border); border-radius: 16px;">
+                    <h3 style="font-size: 1.5rem; font-weight: 600;">Starter</h3>
+                    <div style="font-size: 3rem; font-weight: 700; margin: 20px 0;">$0</div>
+                    <ul style="list-style: none; margin-bottom: 30px; color: var(--text-muted); line-height: 2.2;">
+                        <li>✓ 10 Free Autofill Credits</li>
+                        <li>✓ Basic Job Match Score</li>
+                        <li style="opacity: 0.5;">✗ "The Orchestrator" Locked</li>
+                        <li style="opacity: 0.5;">✗ Deep AI Insights Locked</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%;">Get Started</a>
+                </div>
+                <div style="padding: 40px; background: var(--surface); border: 2px solid var(--brand-main); border-radius: 16px; position: relative;">
+                    <div style="position: absolute; top: -12px; right: 20px; background: var(--brand-main); color: white; padding: 4px 12px; border-radius: 100px; font-size: 0.75rem; font-weight: 600;">Most Popular</div>
+                    <h3 style="font-size: 1.5rem; font-weight: 600;">Pro</h3>
+                    <div style="font-size: 3rem; font-weight: 700; margin: 20px 0;">$<span id="price-amount">9</span><span style="font-size: 1rem; color: var(--text-muted); font-weight: 400;" id="price-period">/mo</span></div>
+                    <p style="color: var(--brand-light); font-size: 0.85rem; margin-top: -15px; margin-bottom: 20px;">🇮🇳 Indian users: <strong id="price-inr">₹749/mo</strong> (Regional Pricing)</p>
+                    <ul style="list-style: none; margin-bottom: 30px; color: var(--text-main); line-height: 2.2;">
+                        <li><span style="color: var(--brand-light)">✓</span> <strong>Unlimited Auto-Fills</strong></li>
+                        <li><span style="color: var(--brand-light)">✓</span> <strong>"The Orchestrator" Unlocked</strong></li>
+                        <li><span style="color: var(--brand-light)">✓</span> AI Cover Letters & Follow-Ups</li>
+                        <li><span style="color: var(--brand-light)">✓</span> Interview Prep & Salary Playbooks</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%; box-shadow: 0 4px 20px rgba(239,68,68,0.4);">Upgrade to Pro</a>
+                </div>
+            </div>
+            <p style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 24px;">Cancel anytime. Secure payment processing via Stripe.</p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section bg-darker border-top">
+        <div class="container">
+            <div class="section-header">
+                <span class="teaser-label">✦ Questions?</span>
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">Will using this get my LinkedIn account banned?<span class="plus-icon">+</span></div>
+                    <div class="faq-answer"><p>Absolutely not. Applysync uses our "Semi-Auto Pilot" method. We fill the forms natively in your browser, but we intentionally stop before clicking submit. Because you do the final human review and click "Submit", it is impossible for LinkedIn to detect you as a headless bot.</p></div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How does the pricing and credit system work?<span class="plus-icon">+</span></div>
+                    <div class="faq-answer"><p>You get 10 free credits when you sign up so you can test it on your toughest applications. After that, our Pro tier is just $9/month for unlimited auto-fills, unlocking "The Orchestrator", and providing deep AI missing-skills insights.</p></div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Does this work on Workday and Greenhouse?<span class="plus-icon">+</span></div>
+                    <div class="faq-answer"><p>Yes. Our DOM scraper is universally designed to detect inputs, checkboxes, selects, and textareas across all major ATS (Applicant Tracking Systems) including Workday, Greenhouse, Lever, and standard LinkedIn Easy Apply.</p></div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Do I need my own OpenAI API Key?<span class="plus-icon">+</span></div>
+                    <div class="faq-answer"><p>No! We handle all the expensive AI API calls for you via our secure Edge Function proxy. Your monthly subscription covers all AI generation costs.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Waitlist Section -->
+    <section class="section cta-section bg-darker border-top">
+        <div class="container">
+            <div class="cta-box">
+                <div class="glow-orb cta-orb"></div>
+                <h2>Stop filling out forms.<br>Start landing interviews.</h2>
+                <p>Built by a solo dev who snapped after a 4-hour Workday form. Join for early access and a lifetime discount.</p>
+                
+                <div class="waitlist-form large-waitlist">
+                    <form class="waitlist-form-el" style="display: flex; flex-direction: column; gap: 12px; align-items: center; width: 100%; max-width: 500px; margin: 0 auto;">
+                        <div class="waitlist-inputs-wrapper">
+                            <input type="email" class="waitlist-email" placeholder="Enter your email address..." required autocomplete="email" style="flex: 1; padding-top: 14px; padding-bottom: 14px;" />
+                            <button type="submit" class="waitlist-submit btn btn-primary" style="background-color: var(--brand-main); border-color: var(--brand-main); white-space: nowrap; flex-shrink: 0;">Get early access + lifetime 50% off</button>
+                        </div>
+                        
+                        <div class="waitlist-legal" style="font-size: 0.75rem; color: rgba(255,255,255,0.6); display: flex; text-align: left; align-items: flex-start; gap: 8px; width: 100%;">
+                            <input type="checkbox" class="waitlist-consent" required style="margin-top: 3px; flex-shrink: 0; cursor: pointer;" />
+                            <label style="cursor: pointer; line-height: 1.4;">
+                                I agree to the <a href="privacy.html" style="color: var(--brand-400); text-decoration: underline;">Privacy Policy</a> and <a href="terms.html" style="color: var(--brand-400); text-decoration: underline;">Terms of Service</a>.
+                            </label>
+                        </div>
+                    </form>
+                    <p class="waitlist-success" style="display: none; padding: 16px; background: rgba(35, 166, 92, 0.1); border: 1px solid rgba(35, 166, 92, 0.3); border-radius: 8px; color: #23A65C; font-weight: 500; margin-top: 10px;">
+                        🎉 You're on the list! We'll notify you the moment we launch.
+                    </p>
+                    <p class="waitlist-error" style="display: none; color: #FF4D4D; font-size: 0.8rem; margin-top: 8px;"></p>
+                    <div class="cta-security" style="margin-top: 16px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        No spam. Unsubscribe anytime.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer border-top">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="brand" style="font-size: 1.4rem; letter-spacing: -0.02em; font-weight: 700;">Applysync<span style="color: var(--brand-main); font-size: 1.8rem; line-height: 0;">.</span></a>
+                    <p class="text-muted mt-2" style="margin-bottom: 4px;">The ultimate AI extension for job seekers.</p>
+                    <p class="text-muted" style="font-size: 0.8rem; opacity: 0.6;">&copy; 2026 DDK TECHNOLOGIES & CO. All rights reserved.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="about.html">About Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

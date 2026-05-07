@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Score & Skills Drawer — Applysync Features</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .feature-hero { padding: 120px 20px 60px; }
+        .feature-flex { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
+        .feature-text h1 { font-size: 3rem; font-weight: 700; margin-bottom: 20px; letter-spacing: -0.04em; }
+        .feature-text p { font-size: 1.1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+        .feature-detail { padding: 80px 20px; }
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; max-width: 1000px; margin: 0 auto; }
+        .detail-block h2 { color: var(--text-main); font-size: 1.6rem; margin-bottom: 16px; letter-spacing: -0.02em; }
+        .detail-block p { color: var(--text-muted); font-size: 1rem; line-height: 1.7; }
+        @media (max-width: 768px) { .feature-flex, .detail-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand" style="font-size: 1.4rem; font-weight: 700;">Applysync<span style="color: var(--brand-main); font-size: 1.8rem; line-height: 0;">.</span></a>
+            <div class="nav-links">
+                <a href="index.html#how-it-works">How It Works</a>
+                <div class="nav-dropdown">
+                    <a class="dropdown-trigger" style="color: white;">Features <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+                    <div class="dropdown-menu">
+                        <a href="feature-orchestrator.html">The Orchestrator</a>
+                        <a href="feature-multi-page.html">Multi-Page Auto-Next</a>
+                        <a href="feature-skills-drawer.html" style="color: var(--brand-light);">Skills Drawer</a>
+                        <a href="feature-job-preferences.html">Advanced Preferences</a>
+                        <a href="feature-animated-fill.html">Animated Auto-Fill</a>
+                    </div>
+                </div>
+                <a href="index.html#pricing">Pricing</a>
+            </div>
+            <div class="nav-auth">
+                <a href="index.html" class="btn btn-outline btn-sm">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="feature-hero">
+            <div class="feature-flex">
+                <div class="feature-text">
+                    <span class="teaser-label">✦ Feature Spotlight</span>
+                    <h1>Match Score & Skills Drawer</h1>
+                    <p>Stop guessing if you're qualified. See instant AI-generated match percentages overlaid on your job feed, with a deep-dive drawer for missing keywords.</p>
+                    <a href="index.html" class="btn btn-primary" style="margin-top: 12px;">Add to Chrome — Free</a>
+                </div>
+                <div class="mock-window" style="position: relative;">
+                    <div class="mock-titlebar">
+                        <div class="mock-dots"><span></span><span></span><span></span></div>
+                        <span class="mock-title">linkedin.com/jobs — Applysync overlay</span>
+                    </div>
+                    <div class="mock-body" style="position: relative; overflow: hidden; padding: 0; display: flex; min-height: 300px;">
+                        <div style="padding: 20px; width: 100%; opacity: 0.6;">
+                            <div class="mock-job-list">
+                                <div class="mock-job active-job">
+                                    <div class="mock-job-logo" style="background: #0a66c2;">in</div>
+                                    <div>
+                                        <strong>ML Engineer</strong>
+                                        <span>Google · Mountain View</span>
+                                    </div>
+                                    <div class="mock-match">🔥 92%</div>
+                                </div>
+                                <div class="mock-job">
+                                    <div class="mock-job-logo" style="background: #1DB954;">S</div>
+                                    <div>
+                                        <strong>Full Stack Eng</strong>
+                                        <span>Spotify · London</span>
+                                    </div>
+                                    <div class="mock-match dim">78%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Drawer -->
+                        <div style="position: absolute; right: 0; top: 0; bottom: 0; width: 55%; background: #111113; border-left: 1px solid rgba(255,255,255,0.1); box-shadow: -10px 0 30px rgba(0,0,0,0.5); padding: 20px; display: flex; flex-direction: column; z-index: 10;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 10px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand-main)" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                    <strong style="color: var(--text-main); font-size: 0.85rem;">Match Analysis</strong>
+                                </div>
+                                <span style="color: var(--text-muted); cursor: pointer;">✕</span>
+                            </div>
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <div style="position: relative; width: 56px; height: 56px; margin: 0 auto; display: flex; justify-content: center; align-items: center; border-radius: 50%; background: conic-gradient(var(--brand-main) 92%, rgba(255,255,255,0.1) 0);">
+                                    <div style="position: absolute; inset: 4px; background: #111113; border-radius: 50%; display: flex; justify-content: center; align-items: center;">
+                                        <div style="font-size: 1rem; color: var(--text-main); font-weight: 700;">92%</div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 10px;">Match Score</div>
+                            </div>
+                            <div>
+                                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 8px;">
+                                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="var(--brand-light)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                    <span style="color: var(--text-muted); font-size: 0.7rem;">Missing:</span>
+                                </div>
+                                <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                                    <span style="padding: 3px 8px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 4px; font-size: 0.7rem; color: var(--brand-light);">GraphQL</span>
+                                    <span style="padding: 3px 8px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 4px; font-size: 0.7rem; color: var(--brand-light);">Kubernetes</span>
+                                    <span style="padding: 3px 8px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 4px; font-size: 0.7rem; color: var(--brand-light);">CI/CD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="feature-detail border-top">
+            <div class="detail-grid">
+                <div class="detail-block">
+                    <h2>Know Before You Apply</h2>
+                    <p>Every time you click on a job posting, Applysync's AI instantly analyzes the entire job description and compares it against your Master Resume.</p>
+                    <p>You get an immediate visual Match Percentage injected right into the DOM. This ensures you never waste time on roles where your resume lacks the critical keywords the ATS is screening for.</p>
+                </div>
+                <div class="detail-block">
+                    <h2>The Deep-Dive Skills Drawer</h2>
+                    <p>A simple percentage isn't enough. When you click the Match Score, a sleek drawer smoothly slides into view outlining exactly what happened under the hood.</p>
+                    <p>It highlights the exact required keywords you're missing, telling you what to study or what to ask the AI Cover Letter generator to emphasize.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

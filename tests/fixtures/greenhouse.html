@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ACME Corp - Software Engineer</title>
+</head>
+<body>
+  <div id="main">
+    <h1 class="app-title">Software Engineer</h1>
+    <div id="application">
+      <form id="application_form">
+        
+        <div class="field">
+          <label for="first_name">First Name <span class="asterisk">*</span></label>
+          <input type="text" id="first_name" name="job_application[first_name]" required>
+        </div>
+
+        <div class="field">
+          <label for="last_name">Last Name <span class="asterisk">*</span></label>
+          <input type="text" id="last_name" name="job_application[last_name]" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="asterisk">*</span></label>
+          <input type="email" id="email" name="job_application[email]" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone <span class="asterisk">*</span></label>
+          <input type="text" id="phone" name="job_application[phone]" required>
+        </div>
+        
+        <div class="field">
+          <label for="resume_text">Copy and paste your resume</label>
+          <textarea id="resume_text" name="job_application[resume_text]"></textarea>
+        </div>
+
+        <div class="field custom_field">
+          <label for="job_application_answers_attributes_0_text_value">LinkedIn Profile</label>
+          <input type="text" id="job_application_answers_attributes_0_text_value" name="job_application[answers_attributes][0][text_value]">
+        </div>
+
+        <div class="field custom_field">
+          <label for="job_application_answers_attributes_1_boolean_value">Are you authorized to work in the US?</label>
+          <select id="job_application_answers_attributes_1_boolean_value" name="job_application[answers_attributes][1][boolean_value]">
+            <option value="">--</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+          </select>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</body>
+</html>
